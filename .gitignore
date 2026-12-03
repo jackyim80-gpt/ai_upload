@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 web/Hitachi_Storage_Desk_Windows_x64_Portable.zip
+windows/runtime/
+windows/web/
