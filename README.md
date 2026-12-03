@@ -11,6 +11,7 @@
 | SAN Atlas | [웹 화면](san-atlas/dist/index.html) | [오프라인 HTML](san-atlas/dist/SAN-Atlas-offline.html) |
 | NMON Analysis Desk | [웹 화면](nmon-analysis-desk/dist/index.html) | [앱 파일](nmon-analysis-desk/dist/) |
 | Credly Expiry Desk | [앱 파일](credly-expiry-desk/) | [웹 화면 소스](credly-expiry-desk/app/index.html) |
+| 급여 데스크 | [웹 화면](payroll-desk/dist/index.html) | [사용 안내](payroll-desk/README.md), [오프라인 패키지](payroll-desk/dist/downloads/payroll-package.zip) |
 
 ## Hitachi Storage Desk
 
