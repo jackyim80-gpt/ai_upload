@@ -1,0 +1,125 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAN Atlas | Fabric intelligence</title><style>
+:root{--bg:#f3f5f8;--ink:#192b41;--muted:#718096;--line:#e1e7ee;--blue:#3867ed;--green:#12a887}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px system-ui,sans-serif;color:var(--ink)}button,select,input,textarea{font:inherit}button,select{cursor:pointer}button{background:white;border:1px solid var(--line);padding:10px 15px;border-radius:8px;color:var(--ink)}button:hover{border-color:var(--blue);color:var(--blue)}header{background:#14263e;color:white;padding:22px 32px;display:flex;justify-content:space-between;align-items:center}.logo{font-size:22px;font-weight:750;letter-spacing:1px}.logo b{color:#64d6ba}header small{color:#a9bdd5}main{max-width:1600px;margin:auto;padding:30px}.intro{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}h1{font-size:28px;margin:0 0 8px}p{color:var(--muted);margin:6px 0}section,.card{background:white;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:20px}.workspace{display:grid;grid-template-columns:300px 1fr;gap:22px}.sidebar section{padding:20px}h2{font-size:16px;margin:0 0 16px}textarea{width:100%;height:170px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:12px;font:12px monospace;margin:14px 0}.primary{background:var(--blue);color:white;border:0;width:100%}.upload{border:1px dashed #b0bfda;background:#f8faff;border-radius:8px;padding:20px 8px;text-align:center;display:block;cursor:pointer;color:var(--blue)}.upload input{display:none}.sample{display:block;width:100%;text-align:left;margin-top:8px;font-size:12px}.sample strong{display:block;margin-bottom:4px}.badge{font-size:11px;background:#e8f6f1;color:#12846b;border-radius:20px;padding:5px 10px}.stats{display:flex;gap:15px;margin-bottom:20px}.stat{flex:1;background:white;border:1px solid var(--line);padding:18px;border-radius:10px}.stat b{display:block;font-size:27px;margin-top:8px}.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:18px}select,input[type=search]{padding:9px;border:1px solid var(--line);border-radius:7px;background:white;max-width:100%}.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:20px}.tabs button{border:0;border-radius:0;padding:12px 0;background:none}.tabs .active{color:var(--blue);border-bottom:2px solid var(--blue)}.ports{display:grid;grid-template-columns:repeat(12,1fr);gap:9px;background:#192b41;padding:22px;border-radius:9px}.port{color:#91a3bb;background:#223852;border:1px solid #3c5069;padding:9px 2px;border-radius:4px;font:12px monospace;min-width:0}.port.online{background:#134e4c;color:#6ce3c2;border-color:#2b9d85}.port.selected{outline:2px solid #6498ff}.socket{display:block;width:19px;height:14px;background:#0c1b2d;border:2px solid currentColor;margin:0 auto 7px;border-radius:2px}.legend{display:flex;gap:20px;font-size:12px;color:var(--muted);margin:14px 0}.details{padding:16px;background:#f5f8fc;border-radius:8px;line-height:1.9;overflow-wrap:anywhere}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);background:#f7f9fc}.mono{font-family:monospace}.note{font-size:12px;line-height:1.8;color:var(--muted)}#graph{overflow:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:8px}svg text{font-family:system-ui}#empty{padding:70px;text-align:center}.hidden{display:none!important}@media(max-width:1000px){.workspace{grid-template-columns:1fr}.ports{grid-template-columns:repeat(8,1fr)}main{padding:18px}.stats{flex-wrap:wrap}}@media print{header,.sidebar,.toolbar,.tabs,.intro button{display:none}.workspace{display:block}section{break-inside:avoid}body{background:white}}
+.ports{grid-template-columns:repeat(24,minmax(38px,1fr));grid-template-rows:repeat(2,60px);grid-auto-flow:column;min-width:1120px;gap:6px;padding:18px}.port-scroll{overflow:auto}.workspace>div{min-width:0}main{max-width:1900px}.port{font-size:11px}.socket{margin-bottom:5px}#graph svg{display:block}#graph{max-height:1000px}.graph-controls{display:flex;gap:10px;align-items:center;margin:12px 0}.graph-controls input{width:130px}@media(max-width:1000px){.ports{grid-template-columns:repeat(24,minmax(38px,1fr))}}@media print{#graph{max-height:none;overflow:visible}#graph svg{max-width:100%;height:auto}}
+</style><header><div class="logo"><b>◈</b> SAN ATLAS <small style="font-size:11px;margin-left:18px">FABRIC INTELLIGENCE</small></div><span class="badge">● 브라우저 로컬 분석</span></header><main><div class="intro"><div><h1>SAN 스위치 구성 분석</h1><p>원본 로그에서 포트 연결과 논리 Zone을 한눈에 확인하세요.</p></div><button onclick="downloadPortable()">↓ 오프라인 HTML</button></div><div class="workspace"><aside class="sidebar"><section><h2>01 &nbsp; 원본 가져오기</h2><label class="upload">＋ TXT 파일 업로드<input id="files" type="file" multiple accept=".txt,text/plain"></label><p class="note">여러 스위치 파일을 함께 선택할 수 있습니다.</p><textarea id="source" placeholder="아래 명령어의 실행 결과를 순서대로 붙여넣거나,
+하나의 TXT 파일로 저장하여 업로드하세요.
+
+#CISCO_SAN
+show flogi database
+show interface brief
+show running-config
+
+#brocade_SAN
+switchshow
+cfgshow"></textarea><button class="primary" onclick="paste()">구성 분석하기 →</button><p id="message" class="note" role="status"></p></section><p class="note">10 · 20 · 21:00 · c0 → 서버(상단)<br>그 외 → 스토리지 / PTL / LTO(하단)<br>접두어 분류는 추정이며 상세에서 변경할 수 있습니다.<br>업로드한 원본은 서버에 전송하지 않습니다.</p></aside><div><div class="stats"><div class="stat">스위치<b id="ns">0</b></div><div class="stat">온라인 포트<b id="np">0</b></div><div class="stat">Zone<b id="nz">0</b></div><div class="stat">매핑 미확인<b id="nu">0</b></div></div><section><div class="toolbar"><select id="switches" onchange="render()" aria-label="스위치"></select><select id="scope" onchange="render()"><option value="Defined">Defined / 설정</option><option value="Effective">Effective / 활성</option></select><input id="query" type="search" placeholder="Zone / WWPN / 포트 검색" oninput="view()"><button onclick="exportCSV()">↓ CSV</button><button onclick="window.print()">인쇄 / PDF</button></div><div class="tabs"><button class="active" id="tp" onclick="tab('p')">48포트 포트맵</button><button id="tz" onclick="tab('z')">Logical Zone</button><button id="tt" onclick="tab('t')">연결 목록</button></div><div id="empty"><h2>Fabric을 불러올 준비가 되었습니다</h2><p>TXT 파일을 업로드하거나 원본 텍스트를 붙여넣으세요.</p></div><div id="content" class="hidden"><h2 id="title"></h2><div id="pview"><div class="port-scroll"><div id="ports" class="ports"></div></div><div class="legend">● Online &nbsp; <span>◌ Offline / 확인 안 됨</span><span>포트를 선택하면 WWPN과 Zone을 확인할 수 있습니다.</span></div><div class="details" id="details">포트를 선택하세요.</div></div><div id="zview" class="hidden"><div class="toolbar"><select id="zone" onchange="graph()" aria-label="Zone 선택"></select><button onclick="saveSVG()">↓ SVG 구성도</button></div><p class="note">서버 ↑ · 스위치 상단 24포트 / 하단 24포트 · 스토리지 ↓ · 사용 포트 우선 배치. 내부 선은 Zone 멤버십입니다. 오른쪽은 미확인 목록입니다. WWPN은 연결 포트 순서로 정렬합니다. 노드를 클릭하면 관련 포트·WWPN만 원래 색상을 유지하고 나머지는 투명하게 표시합니다.</p><div class="graph-controls"><span class="note">확대</span><input id="zoom" aria-label="구성도 확대" type="range" min="50" max="160" value="75" oninput="scaleGraph()"><button onclick="highlightKey=null;graph()">강조 해제</button></div><div id="graph"></div></div><div id="tview" class="scroll hidden"></div></div></section><p class="note">Brocade: 0–47 · Cisco: fc 슬롯/1–48. 원본에 없는 포트는 ‘확인 안 됨’으로 표시합니다. WWPN과 물리 포트가 연결되지 않는 Zone 멤버는 별도로 표시됩니다.</p></div></div></main><script>function parse(text,file='입력'){
+ const bro=/switchName:|Defined configuration:|^\s*(?:alias|zone):/m.test(text),headers=text.match(/switchName:/g)||[],parts=bro&&headers.length>1?text.split(/(?=switchName:)/).slice(1):[text];
+ return parts.map((t,si)=>{
+ const vendor=bro?'Brocade':'Cisco',name=(t.match(/switchName:\s*(\S+)|switchname\s+(\S+)/i)||[]).slice(1).find(Boolean)||(bro?(t.match(/^([^\s:>]+):[^>\n]*>/m)||[])[1]:null)||file.replace(/\.txt$/,'');
+ const domain=(t.match(/switchDomain:\s*(\d+)/)||[])[1], ports={},ww={},aliases={},zones=new Map();
+ const W='(?:[0-9a-f]{2}:){7}[0-9a-f]{2}';
+ function port(id){return ports[id]??=( {id,state:'확인 안 됨',speed:'',wwpns:[]});}
+ function attach(id,w){w=w.toLowerCase();let p=port(id);if(!p.wwpns.includes(w))p.wwpns.push(w);ww[w]=id;}
+ for(const l of t.split('\n')){
+ let m;
+ if(bro&&(m=l.match(/^\s*(\d+)\s+(\d+)\s+([0-9a-f]{6})\s+\S+\s+(\S+)\s+(\S+)\s+FC\s*(.*)/i))){let p=port(m[2]);p.state=m[5];p.speed=m[4];for(let w of m[6].match(new RegExp(W,'gi'))||[])attach(m[2],w);}
+ if(!bro&&(m=l.match(new RegExp('^\\s*(fc\\d+/\\d+)\\s+(\\d+)\\s+(0x[0-9a-f]+)\\s+('+W+')','i')))){let p=port(m[1].toLowerCase());p.state='Online';p.vsan=m[2];attach(p.id,m[4]);}
+ if(!bro&&(m=l.match(/^\s*(fc\d+\/\d+)\s+\d+\s+\S+\s+\S+\s+(\S+)\s+(.*)/i))&&!/0x/.test(l)){let p=port(m[1].toLowerCase());p.state=/up/i.test(m[2])?'Online':m[2];p.speed=(m[3].match(/\b(2|4|8|16|32|64)\b/)||[])[0]||'';}
+ }
+ let kind='',obj=null,scope='Defined',vsan='';
+ for(const l of t.split('\n')){
+ let m;
+ if(bro&&(/^[^\s]*:[^>]*>/.test(l)||/^switchName:/.test(l))){obj=null;kind='';}
+ if(/Effective configuration:/.test(l)){scope='Effective';kind='';obj=null;}
+ if(/Defined configuration:/.test(l)){scope='Defined';kind='';obj=null;}
+ if(bro&&(m=l.match(/^\s*(zone|alias|cfg):\s*(\S+)(.*)/))){kind=m[1];obj={name:m[2],members:[],scope,vsan:''};if(kind==='zone')zones.set(scope+'|'+m[2],obj);if(kind==='alias')aliases[m[2]]=obj.members;if(m[3].trim())obj.members.push(...m[3].split(';').map(x=>x.trim()).filter(Boolean));continue;}
+ if(bro&&obj&&/^\s+\S/.test(l)&&!/[>#]/.test(l)&&!/^\s*(zone|cfg|alias):/.test(l)){obj.members.push(...l.trim().split(';').map(x=>x.trim()).filter(Boolean));continue;}
+ if(!bro&&(m=l.match(/^\s*(zone|fcalias) name (\S+) vsan (\d+)/))){kind=m[1];vsan=m[3];obj={name:m[2],members:[],scope:'Defined',vsan};if(kind==='zone')zones.set(vsan+'|'+m[2],obj);else aliases[vsan+'|'+m[2]]=obj.members;continue;}
+ if(!bro&&obj&&(m=l.match(/^\s+member\s+(.+)/))){let v=m[1],a=v.match(/^(?:pwwn\s+)?((?:[0-9a-f]{2}:){7}[0-9a-f]{2})/i),p=v.match(/^interface\s+(fc\d+\/\d+)(?:\s+swwn\s+(\S+))?/i);obj.members.push(a?a[1].toLowerCase():p?'port:'+p[1].toLowerCase():'alias:'+v.replace(/^fcalias\s+/,''));continue;}
+ if(!bro&&/^\S/.test(l)){obj=null;kind='';}
+ }
+ function resolve(v,z,seen=new Set()){
+ v=v.replace(/^alias:/,'').trim();if(seen.has(v))return [{key:v,ref:v,port:null,wwpn:'',reason:'alias 순환 참조'}];seen.add(v);
+ if(aliases[v]||aliases[z.vsan+'|'+v])return (aliases[v]||aliases[z.vsan+'|'+v]).flatMap(x=>resolve(x,z,new Set(seen))).map(e=>({...e,aliases:[...new Set([v,...(e.aliases||[])])]}));
+ let dp=v.match(/^(\d+)\s*,\s*(\d+)$/),w=v.match(new RegExp('^'+W+'$','i'));
+ if(dp){let id=dp[1]===domain?dp[2]:null;return [{key:'dp:'+v,ref:v,port:id,wwpn:id?ports[id]?.wwpns[0]||'':'',remote:!id}];}
+ if(v.startsWith('port:')){let id=v.slice(5);return [{key:v,ref:id,port:id,wwpn:ports[id]?.wwpns[0]||''}];}
+ if(w)return [{key:v.toLowerCase(),ref:v.toLowerCase(),port:ww[v.toLowerCase()]||null,wwpn:v.toLowerCase()}];
+ return [{key:v,ref:v,port:null,wwpn:''}];
+ }
+ for(let z of zones.values()){z.members=[...new Set(z.members)];z.endpoints=z.members.flatMap(v=>resolve(v,z));for(let e of z.endpoints){e.aliases=[...new Set([...(e.aliases||[]),...Object.keys(aliases).filter(a=>resolve(a,z).some(r=>r.key===e.key))])];}}
+ return {instance:si+1,vendor,name,ports,zones:[...zones.values()],file,domain,aliases};
+ });
+}
+if(typeof module!=='undefined')module.exports={parse};
+</script><script>// Physical numbering is column-major: top, bottom, next column.
+function portIds(d){if(d.vendor==='Brocade')return Array.from({length:48},(_,i)=>String(i));let slots=[...new Set(Object.keys(d.ports).map(p=>p.split('/')[0]))];if(!slots.length)slots=['fc1'];return slots.flatMap(s=>Array.from({length:48},(_,i)=>s+'/'+(i+1)));}
+function switchKey(d){return d.file+'|'+d.instance+'|'+d.name;}
+function logicalLayout(d,zs,getRole){
+ const ids=portIds(d),isUp=p=>p&&/^(Online|up)$/i.test(p.state),ends=new Map();
+ for(let z of zs)for(let e of z.endpoints)ends.set(e.key,e);
+ const known=[],unknown=[];
+ for(let e of ends.values()){
+ let p=d.ports[e.port],r=getRole(e);
+ if(!e.port||!isUp(p)||!e.wwpn||r==='unknown')unknown.push({...e,reason:!e.port?'포트 매핑 없음':!isUp(p)?'Link down / 상태 미확인':!e.wwpn?'WWPN 미확인':'분류 미확인'});
+ else known.push({...e,role:r});
+ }
+ // Include logged-in endpoints even when they have no zone membership.
+ for(let p of Object.values(d.ports))if(isUp(p))for(let w of p.wwpns){if(known.some(e=>e.port===p.id&&e.wwpn===w)||unknown.some(e=>e.port===p.id&&e.wwpn===w))continue;let e={key:'login:'+p.id+':'+w,ref:w,wwpn:w,port:p.id},r=getRole(e);if(r==='unknown')unknown.push({...e,reason:'분류 미확인'});else known.push({...e,role:r});}
+ const sort=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true});
+ let top=[...new Set(known.filter(e=>e.role==='server').map(e=>e.port))].sort(sort),bottom=[...new Set(known.filter(e=>e.role==='storage'&&!top.includes(e.port)).map(e=>e.port))].sort(sort);
+ let rest=ids.filter(id=>!top.includes(id)&&!bottom.includes(id));
+ for(let id of rest){if(top.length<24)top.push(id);else bottom.push(id);}
+ for(let id of ids)if(!isUp(d.ports[id]))unknown.push({key:'unused:'+id,ref:id,port:id,wwpn:'',reason:d.ports[id]?.state||'원본에 상태 없음'});
+ known.sort((a,b)=>sort(a.port,b.port)||sort(a.wwpn,b.wwpn));
+ return {top,bottom,known,unknown,zones:zs};
+}
+if(typeof module!=='undefined')module.exports={portIds,logicalLayout,switchKey};
+</script><script>const PORTABLE_CLEAN_HTML="<!doctype html>"+document.documentElement.outerHTML;
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let data=[],current=null,active='p',roles={};const online=p=>/^(Online|up)$/i.test(p.state);function zones(){return current?.zones.filter(z=>z.scope===$('scope').value)||[]}function load(entries){data=entries.flatMap(([n,t])=>parse(t,n));$('switches').innerHTML=data.map((d,i)=>`<option value="${i}">${esc(d.name)} · ${d.vendor} · #${d.instance} · ${esc(d.file)}</option>`).join('');$('message').textContent=`${entries.length}개 원본 · ${data.length}개 스위치를 분석했습니다.`;render()}function paste(){if(!$('source').value.trim())return $('message').textContent='원본 텍스트를 입력하세요.';load([['붙여넣기',$('source').value]])}$('files').onchange=async e=>{try{load(await Promise.all([...e.target.files].map(async f=>[f.name,await f.text()])))}catch(e){$('message').textContent='파일을 읽을 수 없습니다: '+e.message}};function render(){highlightKey=null;current=data[+$('switches').value];if(!current)return;$('empty').classList.add('hidden');$('content').classList.remove('hidden');$('ns').textContent=data.length;$('np').textContent=Object.values(current.ports).filter(online).length;$('nz').textContent=zones().length;$('nu').textContent=new Set(zones().flatMap(z=>z.endpoints.filter(e=>!e.port).map(e=>e.key))).size;$('title').textContent=current.name+' / '+current.vendor+' · 48 ports';view()}function tab(t){active=t;for(let x of ['p','z','t']){$(x+'view').classList.toggle('hidden',x!==t);$('t'+x).classList.toggle('active',x===t)}view()}function filtered(){let q=$('query').value.toLowerCase();return zones().filter(z=>JSON.stringify(z).toLowerCase().includes(q))}function view(){if(!current)return;let zs=filtered(),q=$('query').value.toLowerCase();let slots=current.vendor==='Cisco'?[...new Set(Object.keys(current.ports).map(p=>p.split('/')[0]))]:[''];if(!slots.length)slots=['fc1'];$('ports').innerHTML=slots.map(slot=>Array.from({length:48},(_,i)=>{let id=current.vendor==='Brocade'?String(i):slot+'/'+(i+1),p=current.ports[id];return `<button class="port ${p&&online(p)?'online':''}" onclick="detail('${id}')" title="${esc(id+' · '+(p?.state||'확인 안 됨'))}"><span class="socket"></span>${esc(id)}</button>`}).join('')).join('');$('zone').innerHTML='<option value="">전체 Zone</option>'+zs.map((z,i)=>`<option value="${i}">${esc(z.name)} ${z.vsan?'· VSAN '+z.vsan:''}</option>`).join('');$('tview').innerHTML='<table><thead><tr><th>포트</th><th>상태 / 속도</th><th>WWPN</th><th>Zone</th></tr></thead><tbody>'+Object.values(current.ports).filter(p=>JSON.stringify(p).toLowerCase().includes(q)||zs.some(z=>z.endpoints.some(e=>e.port===p.id))).map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.state)} / ${esc(p.speed||'—')}</td><td class="mono">${p.wwpns.map(esc).join('<br>')||'—'}</td><td>${zs.filter(z=>z.endpoints.some(e=>e.port===p.id)).map(z=>esc(z.name)).join('<br>')}</td></tr>`).join('')+'</tbody></table>';graph()}
+function detail(id){let p=current.ports[id]||{state:'확인 안 됨',wwpns:[]};$('details').innerHTML=`<b>${esc(id)}</b> · ${esc(p.state)} · ${esc(p.speed||'속도 미확인')}<br>WWPN: <span class="mono">${p.wwpns.map(esc).join(' / ')||'미확인'}</span><br>Alias: ${esc([...new Set(zones().flatMap(z=>z.endpoints.filter(e=>e.port===id).flatMap(e=>e.aliases||[])))].join(', ')||'없음')}<br>Zone: ${zones().filter(z=>z.endpoints.some(e=>e.port===id)).map(z=>esc(z.name)).join(', ')||'없음 / 미확인'}`;}
+function role(e){return roles[switchKey(current)+'|'+e.key]||(/^(?:(?:10|20|c0):|21:00:)/i.test(e.wwpn)?'server':e.wwpn?'storage':'unknown')}
+function cycleRole(i){let e=window.graphEndpoints[i];roles[switchKey(current)+'|'+e.key]=({server:'storage',storage:'unknown',unknown:'server'})[role(e)];graph()}function save(name,content,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function saveSVG(){let s=$('graph').querySelector('svg');if(s)save('san-zone.svg',s.outerHTML,'image/svg+xml')}function exportCSV(){if(!current)return;let rows=[['Switch','Port','State','WWPN','Zones'],...Object.values(current.ports).map(p=>[current.name,p.id,p.state,p.wwpns.join(';'),zones().filter(z=>z.endpoints.some(e=>e.port===p.id)).map(z=>z.name).join(';')])];save('san-ports.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv')}
+async function downloadPortable(){try{const html=location.protocol==='file:'?PORTABLE_CLEAN_HTML:await(await fetch('SAN-Atlas-offline.html')).text();save('SAN-Atlas-offline.html',html,'text/html')}catch(e){$('message').textContent='포터블 파일 다운로드에 실패했습니다.'}}
+let highlightKey=null;
+function scaleGraph(){let svg=$('graph').querySelector('svg');if(svg){let scale=+$('zoom').value/100;svg.setAttribute('width',svg.dataset.w*scale);svg.setAttribute('height',svg.dataset.h*scale)}}
+function selectGraph(key){highlightKey=highlightKey===key?null:key;graph()}
+function graph(){
+ if(!current)return;
+ let all=filtered(),zs=$('zone').value===''?all:[all[+$('zone').value]].filter(Boolean),m=logicalLayout(current,zs,role);
+ const relatedZones=highlightKey?zs.filter(z=>z.endpoints.some(e=>e.key===highlightKey||e.port===highlightKey)):zs;
+ const relatedKeys=new Set(relatedZones.flatMap(z=>z.endpoints.map(e=>e.key)));
+ const relatedPorts=new Set(relatedZones.flatMap(z=>z.endpoints.map(e=>e.port)));
+ if(highlightKey){let selected=m.known.find(e=>e.key===highlightKey);if(selected){relatedKeys.add(selected.key);relatedPorts.add(selected.port);}}
+ let servers=m.known.filter(e=>e.role==='server'),targets=m.known.filter(e=>e.role==='storage');
+ const mainW=Math.max(2060,Math.max(m.top.length,m.bottom.length)*80+140),rightX=mainW+30,w=mainW+380;
+ function nodeLevel(es,e,ids){return ids.indexOf(e.port)%2+2*es.filter(a=>a.port===e.port).findIndex(a=>a.key===e.key)}
+ const serverLevels=Math.max(2,...servers.map(e=>nodeLevel(servers,e,m.top)+1)),targetLevels=Math.max(2,...targets.map(e=>nodeLevel(targets,e,m.bottom)+1));
+ let topH=serverLevels*72,topY=topH+125,bottomY=topY+210,bottomStart=bottomY+100;
+ let h=Math.max(bottomStart+targetLevels*72+60,130+m.unknown.length*40);
+ const positions={},endpointPos={},colors=['#4269c9','#159c87','#9659b9','#c77b32'];
+ const text=(x,y,s,size=12,fill='#263e58',extra='')=>`<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${extra}>${esc(s)}</text>`;
+ let out=`<svg xmlns="http://www.w3.org/2000/svg" data-w="${w}" data-h="${h}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="#f8fafd"/>`;
+ out+=text(30,32,current.name+' · '+current.vendor+' · 스위치 #'+current.instance,20)+text(30,56,current.file+' / '+$('scope').value+' / '+zs.length+' Zones',12,'#667b92');
+ out+=`<rect x="20" y="${topY-32}" width="${mainW-30}" height="${bottomY-topY+90}" rx="14" fill="#eaf0f7" stroke="#7189a6" stroke-width="2"/>`;
+
+ function portRow(ids,y,side){ids.forEach((id,i)=>{let x=100+i*80,p=current.ports[id],used=m.known.some(e=>e.port===id);positions[id]={x:x+26,y:y+15,innerY:side==='top'?y+30:y,outerY:side==='top'?y:y+30,side};out+=`<g data-port="${esc(id)}" opacity="${!highlightKey||relatedPorts.has(id)?1:0.4}"><title>${esc(id+' · '+(p?.state||'미확인'))}</title><rect x="${x}" y="${y}" width="52" height="30" rx="4" fill="${used?'#263f60':'#edf1f6'}" stroke="${used?'#42668e':'#c9d4df'}"/>${text(x+26,y+20,id,10,used?'white':'#97a4b5','text-anchor="middle"')}</g>`;});}
+ portRow(m.top,topY,'top');portRow(m.bottom,bottomY,'bottom');
+ // Only resolved and online endpoints are eligible for internal zone links.
+ for(let [zi,z] of zs.entries()){
+ let endpoints=z.endpoints.filter(e=>m.known.some(k=>k.key===e.key)),ps=[...new Set(endpoints.map(e=>e.port))],focused=!highlightKey||endpoints.some(e=>e.key===highlightKey||e.port===highlightKey);
+ for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){
+ let a=positions[ps[i]],b=positions[ps[j]];if(!a||!b)continue;let lane=topY+50+(zi%18)*8;
+ out+=`<path d="M${a.x},${a.innerY} V${lane} H${b.x} V${b.innerY}" fill="none" stroke="${colors[zi%4]}" stroke-width="${highlightKey&&focused?3:1.5}" opacity="${focused?(highlightKey?'.9':'.32'):'.18'}"><title>${esc(z.name+' · '+z.members.join('; '))}</title></path>`;
+ }
+ }
+ function nodes(es,start,server){out+=text(30,start-15,server?'SERVERS · 서버 / HBA':'STORAGE · 스토리지 / PTL / LTO',14,server?'#345fb9':'#168c76');es.forEach((e,i)=>{let p=positions[e.port],x=p.x-72,y=start+nodeLevel(es,e,server?m.top:m.bottom)*72,activeNode=!highlightKey||relatedKeys.has(e.key)||highlightKey===e.key||highlightKey===e.port,npiv=(current.ports[e.port]?.wwpns.length||0)>1,color=server?'#557bd3':'#20a28d';endpointPos[e.key]={x,y};
+ if(p)out+=`<path d="M${x+72},${server?y+64:y} L${p.x},${p.outerY}" stroke="${color}" stroke-width="1.6" opacity="${activeNode?'.75':'.25'}" fill="none"/>`;
+ out+=`<g data-key="${esc(e.key)}" onclick="selectGraph(this.dataset.key)" style="cursor:pointer" opacity="${activeNode?'1':'.4'}"><title>${esc(e.wwpn+' → '+e.port+'\nAlias: '+(e.aliases||[]).join(', ')+'\n'+zs.filter(z=>z.endpoints.some(a=>a.key===e.key)).map(z=>z.name).join('\n'))}</title><rect x="${x}" y="${y}" width="145" height="64" rx="7" fill="white" stroke="${color}" stroke-width="${highlightKey===e.key?3:1.2}"/>${text(x+9,y+18,e.port+(npiv?' · NPIV':''),12,color)}${text(x+9,y+38,e.wwpn,10,'#1b314b','font-family="monospace"')}${text(x+9,y+54,zs.filter(z=>z.endpoints.some(a=>a.key===e.key)).length+' Zones · 클릭하여 강조',9,'#6c8096')}</g>`;
+ });}
+ nodes(servers,95,true);nodes(targets,bottomStart,false);
+ out+=`<rect x="${rightX}" y="78" width="320" height="${h-100}" rx="10" fill="#f1f3f6" stroke="#d5dce5"/>`+text(rightX+16,105,'미확인 / Link down ('+m.unknown.length+')',15,'#7b6646')+text(rightX+16,126,'주 구성도 연결에서 제외',11,'#7c8998');
+ m.unknown.forEach((e,i)=>{let y=155+i*40;out+=text(rightX+16,y,(e.port||'미매핑')+' · '+(e.wwpn||e.ref),10,'#52657b')+text(rightX+16,y+15,e.reason,10,'#8995a3');});
+ if(!servers.length&&!targets.length)out+=text(60,150,'현재 범위에 온라인으로 확인된 WWPN 연결이 없습니다.',16,'#7b899a');
+ out+='</svg>';$('graph').innerHTML=out;window.graphEndpoints=m.known;scaleGraph();
+}
+</script></html>
