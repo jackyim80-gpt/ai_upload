@@ -2,6 +2,16 @@
 
 파일 분석 도구를 검토하고 관리하는 저장소입니다. 각 도구의 실행 경로와 상세 안내는 아래에서 확인할 수 있습니다.
 
+## Codespaces에서 7개 화면 실행
+
+```bash
+bash scripts/codespaces-sites.sh start --open
+```
+
+Ports 탭에서 **3000 / 실행 목록**을 열고 각 도구를 선택하세요. 여러 탭 자동 열기가 차단되면 개별 카드를 클릭합니다. 상태 확인은 `bash scripts/codespaces-sites.sh status`, 전체 종료는 실행 터미널에서 **Ctrl+C** 또는 `bash scripts/codespaces-sites.sh stop`입니다.
+
+[처음 실행·포트 설정·오류 처리 안내](docs/CODESPACES_KO.md)
+
 ## 도구 목록
 
 | 도구 | 실행 파일 | 안내 |

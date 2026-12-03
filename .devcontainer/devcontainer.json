@@ -1,0 +1,53 @@
+{
+  "name": "AI Upload · 7개 도구 테스트",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    }
+  },
+  "forwardPorts": [
+    3000,
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007
+  ],
+  "portsAttributes": {
+    "3000": {
+      "label": "실행 목록",
+      "onAutoForward": "openBrowser"
+    },
+    "3001": {
+      "label": "EMC Storage Insight",
+      "onAutoForward": "silent"
+    },
+    "3002": {
+      "label": "Hitachi Storage Desk",
+      "onAutoForward": "silent"
+    },
+    "3003": {
+      "label": "IB PortMap",
+      "onAutoForward": "silent"
+    },
+    "3004": {
+      "label": "자격증 만료 관리",
+      "onAutoForward": "silent"
+    },
+    "3005": {
+      "label": "NMON Analysis Desk",
+      "onAutoForward": "silent"
+    },
+    "3006": {
+      "label": "SAN Atlas",
+      "onAutoForward": "silent"
+    },
+    "3007": {
+      "label": "급여 데스크",
+      "onAutoForward": "silent"
+    }
+  }
+}
