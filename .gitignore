@@ -3,3 +3,5 @@ __pycache__/
 web/Hitachi_Storage_Desk_Windows_x64_Portable.zip
 windows/runtime/
 windows/web/
+.local/seven-sites/
+credly-expiry-desk/dist/
