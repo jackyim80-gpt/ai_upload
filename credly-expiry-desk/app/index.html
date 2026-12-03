@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="여러 Credly 프로필의 공개 자격과 갱신 일정을 확인합니다.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>자격증 만료 관리</title>
+<style>
+/* SITE_STYLES */
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="icon-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="m9 12-2 8 5-3 5 3-2-8"/></symbol>
+  <symbol id="icon-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 5v5h-5M4 19v-5h5M5.5 9a7 7 0 0 1 11.8-3L20 10M4 14l2.7 4a7 7 0 0 0 11.8-3"/></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+  <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="icon-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5m0 3h.01"/></symbol>
+  <symbol id="icon-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
+</svg>
+<aside class="sidebar">
+  <a class="brand" href="#overview">
+    <span class="brand-icon"><svg><use href="#icon-award"/></svg></span>
+    <span>자격증 관리<small>Credly 공개 배지</small></span>
+  </a>
+  <div class="profiles-heading"><h2>관리 중인 프로필 <span id="profile-count"></span></h2>
+    <button type="button" class="icon-button" id="side-add" aria-label="프로필 추가"><svg><use href="#icon-add"/></svg></button>
+  </div>
+  <nav id="profiles" aria-label="관리 중인 프로필"></nav>
+  <p class="sidebar-footer">조회 결과는 이 페이지에서만 확인할 수 있습니다.</p>
+</aside>
+
+<div class="workspace">
+  <header class="topbar">
+    <span class="topbar-title">자격증 대시보드</span>
+    <div class="topbar-actions">
+      <button type="button" class="button quiet" id="clear" hidden>조회 내역 지우기</button>
+      <a id="credly-link" class="button quiet" target="_blank" rel="noopener noreferrer" hidden>Credly 원본</a>
+    </div>
+  </header>
+  <main id="overview">
+    <section class="hero" aria-labelledby="profile-name">
+      <div class="hero-copy">
+        <p id="profile-id" class="profile-id" hidden></p>
+        <h1 id="profile-name">Credly 자격증 조회</h1>
+        <p id="source" class="hero-meta">프로필을 추가해 공개 배지와 만료일을 확인하세요.</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="button hero-secondary" id="refresh" hidden><svg><use href="#icon-refresh"/></svg> 다시 조회</button>
+        <button type="button" class="button primary" id="add"><svg><use href="#icon-add"/></svg> 프로필 추가</button>
+      </div>
+    </section>
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <div class="stats" id="stats" aria-label="만료 상태별 건수" hidden></div>
+
+    <section class="records" id="records" aria-labelledby="list-title" hidden>
+      <div class="section-head">
+        <div><h2 id="list-title">자격증 목록</h2><p class="muted" id="results" aria-live="polite"></p></div>
+        <label class="date-label">판정 기준일 (한국시간)<input id="reference" type="date" min="0001-01-01" max="9998-12-31" required></label>
+      </div>
+      <div class="filters">
+        <label class="search-wrap">
+          <span class="visually-hidden">배지명 또는 발급기관 검색</span>
+          <svg><use href="#icon-search"/></svg>
+          <input id="search" type="search" autocomplete="off" placeholder="배지명 또는 발급기관 검색">
+        </label>
+        <label class="select-wrap"><span class="visually-hidden">만료 상태</span><select id="filter"></select></label>
+        <label class="select-wrap"><span class="visually-hidden">정렬 기준</span><select id="sort">
+          <option value="source">Credly 페이지순</option><option value="issued">취득일 최신순</option><option value="expires">만료일 빠른순</option>
+        </select></label>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="자격증 목록 표">
+        <table>
+          <thead><tr><th scope="col">배지명</th><th scope="col">발급기관</th><th scope="col">취득일</th><th scope="col">만료일</th><th scope="col">상태</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <nav class="pagination" aria-label="목록 페이지">
+        <p id="range" class="muted"></p>
+        <div class="page-controls"><button type="button" id="prev" class="button quiet">이전</button><span id="position"></span><button type="button" id="next" class="button quiet">다음</button></div>
+      </nav>
+    </section>
+    <details class="data-details" id="data-details" hidden>
+      <summary>Credly 수집 내역</summary>
+      <p id="pages"></p>
+      <p>만료일은 Credly 등록값입니다. 실제 갱신 여부는 발급기관에서 확인하세요.</p>
+    </details>
+  </main>
+</div>
+
+<dialog id="lookup">
+  <form id="lookup-form">
+    <h2>Credly 프로필 조회</h2>
+    <p class="muted">공개 프로필의 1페이지부터 빈 페이지까지 순서대로 확인합니다.</p>
+    <label>Credly ID<input id="lookup-id" type="text" placeholder="예: example.user" required maxlength="128" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,127}" spellcheck="false" autocapitalize="none" autocomplete="off"></label>
+    <p id="lookup-status" role="status" class="lookup-status"></p>
+    <div class="dialog-actions"><button type="button" class="button quiet" id="cancel">닫기</button><button type="submit" class="button primary" id="start">배지 조회</button></div>
+  </form>
+</dialog>
+<script>
+/* SITE_SCRIPT */
+</script>
+</body>
+</html>

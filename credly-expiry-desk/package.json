@@ -1,0 +1,9 @@
+{
+  "name": "credly-expiry-desk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/preview.mjs"
+  }
+}
